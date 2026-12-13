@@ -38,21 +38,15 @@ $RSK = Join-Path (py -c "import sysconfig; print(sysconfig.get_path('scripts', '
 3. Display the device information:
 
 ```powershell
-& $RSK status
+& "$env:APPDATA\\Python\\Python315\\Scripts\\rsk.exe" status
 ```
 
-Find the line:
-
-```text
-serial     : df32307794047799
-```
-
-The value after `serial :` is the device serial number. The example above is illustrative: use the serial printed by your own device.
+Find the `serial` field in the output. Use the serial number reported by the CLI for the connected key. Do not copy a serial number from an example or another device.
 
 You can also list connected RS-Key devices:
 
 ```powershell
-& $RSK inventory list
+& "$env:APPDATA\\Python\\Python315\\Scripts\\rsk.exe" inventory list
 ```
 
 The inventory output identifies a device as `device <serial>`. Connect keys one at a time when identifying a particular device. Use the RS-Key serial shown by the CLI, not the USB VID/PID, AAGUID, or firmware version.
@@ -64,7 +58,7 @@ The inventory output identifies a device as `device <serial>`. Connect keys one 
 The guided reset clears the supported applets while leaving the firmware installed.
 
 ```powershell
-& $RSK offboard
+& "$env:APPDATA\\Python\\Python315\\Scripts\\rsk.exe" offboard --no-receipt
 ```
 
 Read the warning displayed by the CLI. It describes the data that will be erased. The program then asks for a confirmation in this exact format:
@@ -73,32 +67,18 @@ Read the warning displayed by the CLI. It describes the data that will be erased
 OFFBOARD <device-serial>
 ```
 
-Replace `<device-serial>` with the serial obtained in step 2. For example, if the CLI reported `df32307794047799`, enter:
-
-```text
-OFFBOARD df32307794047799
-```
-
-Do not copy the example serial unless it is actually the serial of your key.
+Replace `<device-serial>` with the serial number reported by the CLI for the connected key, then enter the full confirmation exactly as requested. Do not use a serial number copied from an example.
 
 Follow the CLI prompts. For a screenless device, the CLI may ask you to unplug and reconnect the key so the FIDO factory reset occurs within the required 10-second power-up window. Reconnect it promptly and, when prompted for device presence, press the **BOOT** button on the key.
 
 Keep this RS-Key as the only connected FIDO key during the reset. The guided process may request more than one touch; press BOOT whenever the CLI asks.
-
-### Optional: reset without a receipt
-
-```powershell
-& $RSK offboard --no-receipt
-```
-
-This still performs the destructive offboarding operation. It skips the preflight/checkpoint and signed receipt workflow; it does **not** limit the operation to FIDO and does not make the reset reversible. Prefer the standard command unless you specifically need no receipt.
 
 ## 4. Verify the reset
 
 After the operation finishes, run:
 
 ```powershell
-& $RSK status
+& "$env:APPDATA\\Python\\Python315\\Scripts\\rsk.exe" status
 ```
 
 Check the output for the FIDO state, especially:
